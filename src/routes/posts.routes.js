@@ -1,10 +1,12 @@
 const express = require('express');
 const router = express.Router();
 
-// Import controller
 const postController = require('../controllers/posts.controller');
 
-// Use controller instead of inline logic
+// GET all posts
 router.get('/', postController.getAllPosts);
+
+// GET post by id
+router.get('/:id', postController.getPostById);
 
 module.exports = router;
