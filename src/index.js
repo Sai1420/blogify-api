@@ -1,14 +1,16 @@
 const express = require('express');
-
 const app = express();
 
-// Import posts router
-const postsRouter = require('./routes/posts.routes');
+// Global middleware
+app.use(express.json());
 
-// Mount router
-app.use('/api/v1/posts', postsRouter);
+// Import MASTER router
+const mainRouter = require('./routes/index');
 
-// START SERVER (THIS WAS MISSING)
+// Mount versioned API
+app.use('/api/v1', mainRouter);
+
+// Start server
 const PORT = 3000;
 app.listen(PORT, () => {
   console.log(`Server running on port ${PORT}`);
